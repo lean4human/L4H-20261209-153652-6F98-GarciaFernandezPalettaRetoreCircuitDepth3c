@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m\\ge 2$, $N=3m-2$ and $1\\le r\\le m-1$. On an open chain with sites $1,\\ldots,N$, place $m-1$ copies of $-\\kappa$ and $r$ copies of $\\rho$, with $+\\kappa$ at all remaining sites.",
+      "id": "parameters",
+      "lean_fragment": "  ∀ m r : ℕ, 2 ≤ m → 1 ≤ r → r ≤ m - 1 →\n    let N := 3 * m - 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The three inhomogeneities $+\\kappa,-\\kappa,\\rho$ are distinct, and $\\rho$ is excluded at site $N$ as in Eq. (71).",
+      "id": "admissible-placements",
+      "lean_fragment": "def depth3cAdmissible (N minusCount rhoCount : ℕ)\n    (placement : ℕ → Depth3cInhomogeneity) : Prop :=\n  let sites := Finset.Icc 1 N\n  placement N ≠ .rho ∧\n    (sites.filter (fun i => placement i = .minus)).card = minusCount ∧\n    (sites.filter (fun i => placement i = .rho)).card = rhoCount",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "placing $-\\kappa$ at $3,6,\\ldots,N-1$ and $\\rho$ at $2,5,\\ldots,3r-1$",
+      "id": "prescribed-placement",
+      "lean_fragment": "def depth3cPlacement (rhoCount i : ℕ) : Depth3cInhomogeneity :=\n  if 0 < i ∧ i % 3 = 0 then .minus\n  else if i % 3 = 2 ∧ i < 3 * rhoCount then .rho\n  else .plus",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For bonds $(i,i+1)$ with $1\\le i<N$, the first product $A$ lists in decreasing $i$ the $U$ gate for $\\theta_i=-\\kappa$ or the $V$ gate for $\\theta_i=\\rho$. The second product $B$ lists in increasing $i$ the $U$ gate for $\\theta_i=+\\kappa$ or the $W$ gate for $\\theta_i=\\rho$. Here $U=\\check R(\\kappa,-\\kappa)$, $V=\\check R(\\kappa,\\rho)$ and $W=\\check R(\\rho,-\\kappa)$.",
+      "id": "bulk-gate-order",
+      "lean_fragment": "  let bonds := (List.range (N - 1)).map Nat.succ\n  let firstPass :=\n    (bonds.reverse.filter (fun i => decide (placement i ≠ .plus))).map\n      (fun i => ({i, i + 1} : Finset ℕ))\n  let secondPass :=\n    (bonds.filter (fun i => decide (placement i ≠ .minus))).map\n      (fun i => ({i, i + 1} : Finset ℕ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With the endpoint gates $K^R_1$ at site $1$ and $\\widetilde K^L_N$ at site $N$, the product is $A K^R_1 B\\widetilde K^L_N$ when $\\theta_N=+\\kappa$ and $\\widetilde K^L_N A K^R_1 B$ when $\\theta_N=-\\kappa$.",
+      "id": "endpoints",
+      "lean_fragment": "  if placement N = .minus then\n    [{N}] ++ firstPass ++ [{1}] ++ secondPass\n  else\n    firstPass ++ [{1}] ++ secondPass ++ [{N}]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A schedule assigns each occurrence to a layer. Two gates sharing a site must occupy distinct layers in the same relative order as in the product. The rightmost layer acts first.",
+      "id": "schedule",
+      "lean_fragment": "def depth3cSchedulable (gates : List (Finset ℕ)) (d : ℕ) : Prop :=\n  ∃ layer : Fin gates.length → Fin d,\n    ∀ i j : Fin gates.length, i < j →\n      (∃ site : ℕ, site ∈ gates[i.val]'(i.isLt) ∧ site ∈ gates[j.val]'(j.isLt)) →\n      layer i < layer j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the prescribed placement admits a four-layer schedule",
+      "id": "four-layer-attainment",
+      "lean_fragment": "    depth3cAdmissible N (m - 1) r placement ∧\n      depth3cSchedulable (depth3cCircuit N placement) 4 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every schedule for any admissible placement with these counts uses at least four layers.",
+      "id": "four-layer-lower-bound",
+      "lean_fragment": "      (∀ (other : ℕ → Depth3cInhomogeneity) (d : ℕ),\n        depth3cAdmissible N (m - 1) r other →\n        depth3cSchedulable (depth3cCircuit N other) d →\n        4 ≤ d)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-47c193d749b2df3e54fe1fcf4a4b3ede3b34eb95",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the chain length and both counts, then asks for admissibility, a four-layer schedule for the placement in Eq. (77), and the matching lower bound for every competitor.",
+      "credit": "Miguel García Fernández, Chiara Paletta and Ana L. Retore posed Conjecture 3c. Their Lemmas 1 and 2 supply the gate products, and Figure 17 gives the examples at $N=10$.",
+      "motivation": "The arrangement of three types of inhomogeneity changes which gate layers can run in parallel within one period of an open integrable circuit.",
+      "statement": "Let $m\\ge 2$, $N=3m-2$ and $1\\le r\\le m-1$. On an open chain with sites $1,\\ldots,N$, place $m-1$ copies of $-\\kappa$ and $r$ copies of $\\rho$, with $+\\kappa$ at all remaining sites. Take one period from the double-row transfer matrix at $\\kappa$.\n\nConjecture 3c states that placing $-\\kappa$ at $3,6,\\ldots,N-1$ and $\\rho$ at $2,5,\\ldots,3r-1$ attains the minimum depth, equal to four. Show that the prescribed placement admits a four-layer schedule and that every schedule for any admissible placement with these counts uses at least four layers.",
+      "title": "García Fernández–Paletta–Retore Conjecture 3c on open-boundary circuit depth"
+    },
+    "zh": {
+      "contribution": "固定链长和两类参数的计数，要求式 (77) 的指定配置满足这些条件且可排成四层，并要求所有同类配置的排程都至少需要四层。",
+      "credit": "Miguel García Fernández、Chiara Paletta 和 Ana L. Retore 提出猜想 3c。引理 1、2 给出门乘积，图 17 给出 $N=10$ 的实例。",
+      "motivation": "开边界可积线路中三类非均匀参数的位置影响每个演化周期可以同时执行哪些门。",
+      "statement": "设 $m\\ge 2$、$N=3m-2$ 且 $1\\le r\\le m-1$。在站点编号为 $1,\\ldots,N$ 的开边界链上放置 $m-1$ 个 $-\\kappa$ 和 $r$ 个 $\\rho$，其余站点放置 $+\\kappa$。用在 $\\kappa$ 处取值的双行转移矩阵构造一个演化周期。\n\n猜想 3c 断言，把 $-\\kappa$ 放在 $3,6,\\ldots,N-1$，把 $\\rho$ 放在 $2,5,\\ldots,3r-1$，即可达到最小深度四。证明指定配置可以排成四层，并且同一参数计数下所有允许配置的任何排程都至少需要四层。",
+      "title": "García Fernández–Paletta–Retore 开边界量子线路最小深度猜想 3c"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-153652-6F98-GarciaFernandezPalettaRetoreCircuitDepth3c",
+  "review_scope": {
+    "boundary_cases": "The range includes m equal to 2 and r equal to 1, and both endpoints of the r interval for each m. The prescribed terminal type is plus, while the comparison also permits terminal minus.",
+    "correspondence": {
+      "conclusion": "The specified placement is admissible, has a four-layer schedule, and every admissible placement with the same counts needs at least four layers.",
+      "correspondence": "The residue rule encodes Eq. (77), the two list passes and the endpoint branch encode Eqs. (35) and (47), and strict layer inequalities encode product precedence on shared sites.",
+      "definitions": "The type labels, cardinalities, two filtered passes, endpoint factors and disjoint-support scheduling define the depth calculation for one t at kappa period.",
+      "hypotheses": "The target uses universal natural m and r with 2 at most m, 1 at most r and r at most m minus 1, N equal to 3m minus 2, and the exclusion of rho at N.",
+      "reviewer": "site-review-AqWUDQ36QsOcuVcha0A0TDv5XK7kRixFuFBiy9JmopE",
+      "scope": "This is Conjecture 3c for the fundamental gate occurrences of t at kappa, with each circuit formed on the same finite open chain.",
+      "source_statement": "Conjecture 3c in arXiv:2607.02093v1, page 26, gives Eq. (77). Pages 23 and 27–28 supply the depth-four value and the fixed-count meaning of minimization."
+    },
+    "dependencies": "The Lean file imports Mathlib for finite sets, lists, and natural indices. The paper's regularity relation and two gate-product branches motivate the definitions. The target itself assumes no proof of the depth bounds.",
+    "domains": "Natural m and r are explicit in Lean. A placement is specified on sites 1 through N, and all three type labels are available there subject to the counts and the terminal restriction.",
+    "nonvacuity": "Equation (77) gives two disjoint arithmetic progressions within the chain and leaves site N plus, so the comparison class has a prescribed member for every allowed parameter pair.",
+    "preparer": "site-publication-47c193d749b2df3e54fe1fcf4a4b3ede3b34eb95",
+    "reviewer": "site-review-AqWUDQ36QsOcuVcha0A0TDv5XK7kRixFuFBiy9JmopE",
+    "source_sha256": "8b7217ec1320612dca13ef98a1bcf895fe6bb7f41747fdb29370a44f257ef08a",
+    "target_digest": "d5faabfc3f8b60172381694792f87d3b22f873ba33fd53068c6dbe967cf92838"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Miguel García Fernández",
+      "Chiara Paletta",
+      "Ana L. Retore"
+    ],
+    "locator": "arXiv:2607.02093v1, §3.3.1, Conjecture 3c and Eq. (77), printed and PDF p. 26. The common product is discussed at Eq. (78). The four-layer value is stated on pp. 23 and 27–28, with the N = 10 examples in Fig. 17 on p. 28.",
+    "path": "README.md",
+    "prior_credit": "García Fernández, Paletta and Retore derive the gate products in Lemmas 1 and 2, state the extension to a third inhomogeneity, and illustrate the prescribed geometry for N = 10 in Fig. 17. They state the depth-four value in §3.3.1 and §5.",
+    "revision": "47c193d749b2df3e54fe1fcf4a4b3ede3b34eb95",
+    "sha256": "8b7217ec1320612dca13ef98a1bcf895fe6bb7f41747fdb29370a44f257ef08a"
+  },
+  "source_digest": "8b7217ec1320612dca13ef98a1bcf895fe6bb7f41747fdb29370a44f257ef08a",
+  "sources": {
+    "README.md": {
+      "sha256": "8b7217ec1320612dca13ef98a1bcf895fe6bb7f41747fdb29370a44f257ef08a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ninductive Depth3cInhomogeneity where\n  | plus\n  | minus\n  | rho\n  deriving DecidableEq\n\ndef depth3cAdmissible (N minusCount rhoCount : ℕ)\n    (placement : ℕ → Depth3cInhomogeneity) : Prop :=\n  let sites := Finset.Icc 1 N\n  placement N ≠ .rho ∧\n    (sites.filter (fun i => placement i = .minus)).card = minusCount ∧\n    (sites.filter (fun i => placement i = .rho)).card = rhoCount\n\n/-- The factors of the transfer-matrix product in matrix order, given by their supports.\nThe two gate occurrences on a rho bond occupy separate positions in the list. -/\ndef depth3cCircuit (N : ℕ) (placement : ℕ → Depth3cInhomogeneity) : List (Finset ℕ) :=\n  let bonds := (List.range (N - 1)).map Nat.succ\n  let firstPass :=\n    (bonds.reverse.filter (fun i => decide (placement i ≠ .plus))).map\n      (fun i => ({i, i + 1} : Finset ℕ))\n  let secondPass :=\n    (bonds.filter (fun i => decide (placement i ≠ .minus))).map\n      (fun i => ({i, i + 1} : Finset ℕ))\n  if placement N = .minus then\n    [{N}] ++ firstPass ++ [{1}] ++ secondPass\n  else\n    firstPass ++ [{1}] ++ secondPass ++ [{N}]\n\n/-- Layer numbers follow matrix product order, with the rightmost layer acting first. -/\ndef depth3cSchedulable (gates : List (Finset ℕ)) (d : ℕ) : Prop :=\n  ∃ layer : Fin gates.length → Fin d,\n    ∀ i j : Fin gates.length, i < j →\n      (∃ site : ℕ, site ∈ gates[i.val]'(i.isLt) ∧ site ∈ gates[j.val]'(j.isLt)) →\n      layer i < layer j\n\n/-- Equation (77), with sites numbered from 1. -/\ndef depth3cPlacement (rhoCount i : ℕ) : Depth3cInhomogeneity :=\n  if 0 < i ∧ i % 3 = 0 then .minus\n  else if i % 3 = 2 ∧ i < 3 * rhoCount then .rho\n  else .plus\n\ndef wishpool_target_prop : Prop :=\n  ∀ m r : ℕ, 2 ≤ m → 1 ≤ r → r ≤ m - 1 →\n    let N := 3 * m - 2\n    let placement := depth3cPlacement r\n    depth3cAdmissible N (m - 1) r placement ∧\n      depth3cSchedulable (depth3cCircuit N placement) 4 ∧\n      (∀ (other : ℕ → Depth3cInhomogeneity) (d : ℕ),\n        depth3cAdmissible N (m - 1) r other →\n        depth3cSchedulable (depth3cCircuit N other) d →\n        4 ≤ d)\n",
+    "state": "preparing",
+    "target_digest": "d5faabfc3f8b60172381694792f87d3b22f873ba33fd53068c6dbe967cf92838"
+  },
+  "target_id": "proposition"
+}
