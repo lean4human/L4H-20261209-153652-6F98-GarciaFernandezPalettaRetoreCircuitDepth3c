@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m equal to 2 the interval for r is the singleton 1 and the chain has four sites. The subtractions coincide with integer subtraction on this domain.",
+      "clause": "parameters",
+      "conclusion": "Each pair fixes one comparison class before checking the specified placement and its minimum depth.",
+      "definitions": "N is the chain length 3m minus 2, with sites indexed from 1. The paper's kappa-minus count is m minus 1.",
+      "dependencies": "Section 3.3.1, Conjecture 3c, gives these parameters. Lean uses natural numbers and the same chain length throughout.",
+      "hypotheses": "The three implications enforce m at least 2 and r between 1 and m minus 1, inclusive.",
+      "nonvacuity": "Every m at least 2 admits r equal to 1, and a vector with the requested counts exists on these sites.",
+      "quantifiers": "The outer universal binders range over each natural m and each natural r. The latter is the paper's rho count.",
+      "scope_and_credit": "The fixed version on page 26 attributes these conditions to Miguel García Fernández, Chiara Paletta and Ana L. Retore.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Site N can carry plus or minus. Site 1 is counted and may carry any type in the comparison.",
+      "clause": "admissible-placements",
+      "conclusion": "The predicate admits exactly the paper's fixed-count configurations, after ignoring the values of the function outside the chain.",
+      "definitions": "The three constructors distinguish the types. Filtered cardinalities count minus and rho over the finite interval of chain sites.",
+      "dependencies": "Equations (70) and (71), footnote 14 and the paragraph opening page 24 determine the allowed placements.",
+      "hypotheses": "Rho is forbidden at N. Minus and rho have the fixed counts m minus 1 and r. Every remaining site consequently has the plus type.",
+      "nonvacuity": "The progression of minus sites in Eq. (77) ends at N minus 1 and the rho progression ends no later than N minus 2.",
+      "quantifiers": "The same admissibility predicate applies to the prescribed placement and to each function in the comparison.",
+      "scope_and_credit": "The constructors model distinct parameter types. Numerical gate values and accidental simplifications are outside the depth of this gate list.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both progressions allow singleton lists. Site 1 and site N have residue one and thus carry plus in this placement.",
+      "clause": "prescribed-placement",
+      "conclusion": "The two progressions of Eq. (77) determine a single admissible placement on the finite chain. The remaining sites receive plus.",
+      "definitions": "Positive multiples of three yield the minus sites. Residue two with index below three times r yields exactly the first r rho sites.",
+      "dependencies": "Equation (77) lists the same positions in descending order. The Lean predicate specifies the type at each site directly.",
+      "hypotheses": "N equals 3m minus 2 and r is between 1 and m minus 1. These bounds set the last index of both progressions.",
+      "nonvacuity": "The minus and rho progressions are disjoint by their distinct residues, with respective sizes m minus 1 and r.",
+      "quantifiers": "For every allowed r and each of the sites from 1 through N the placement is assigned by the same residue rule.",
+      "scope_and_credit": "This placement is the one proposed by the three authors for Conjecture 3c. Conjectures 3a and 3b have different lengths and positions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Bond indices begin at 1 and end at N minus 1. The final site affects the boundary branch without creating a bond indexed by N.",
+      "clause": "bulk-gate-order",
+      "conclusion": "The two passes preserve the support and product position of each surviving gate, including both occurrences on every rho bond.",
+      "definitions": "The surviving occurrences are U on a minus bond and V on a rho bond in the first pass, then U on a plus bond and W on a rho bond in the second.",
+      "dependencies": "Equations (35), (40), and (47) give the pass orders, and page 23 applies them with three types. In Eq. (77), overlapping unlike factors in either pass have the order of Eq. (78), so grouping disjoint factors leaves the scheduling relation unchanged.",
+      "hypotheses": "Use t at kappa and delete the scalar identity factors at equal spectral arguments by the regularity relation.",
+      "nonvacuity": "A plus or minus bond contributes one occurrence and each of the r rho bonds contributes two, so neither rho occurrence can disappear through filtering.",
+      "quantifiers": "Each of the N minus 1 bonds is visited once in descending order in the first pass and once in ascending order in the second.",
+      "scope_and_credit": "The matrix identities and the three gate definitions are from the authors. Lean preserves the order constraints for the geometric schedule via gate supports.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equation (77) always uses the plus branch. The universal comparison also includes the minus branch whenever site N carries minus.",
+      "clause": "endpoints",
+      "conclusion": "The left boundary factor lies at the right of the product for plus and at the left for minus, with site 1 fixed between the passes.",
+      "definitions": "The right boundary gate has singleton support at site 1 and lies between the passes. The left boundary gate has singleton support at site N.",
+      "dependencies": "Lemma 1, Eq. (35), and Lemma 2, Eq. (47), give the two orders. Footnote 14 gives the restriction to these branches.",
+      "hypotheses": "The comparison excludes rho at site N, so the else branch represents precisely the plus case on the admitted domain.",
+      "nonvacuity": "The bound m at least 2 yields distinct boundary sites, and each branch keeps both boundary occurrences.",
+      "quantifiers": "For each admissible placement the type at the last site selects exactly one of the two product branches.",
+      "scope_and_credit": "Page 27 also confirms the site 1 gate acts after U on bond 1 for Conjecture 3c, consistent with the rightmost-first convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The list is nonempty because it retains both boundary gates, so the empty layer set at d equal to zero cannot host the circuit.",
+      "clause": "schedule",
+      "conclusion": "Disjoint gates can share a layer, and overlap forces distinct layers in the original factor order. The predicate expresses scheduling in at most d available layers.",
+      "definitions": "An element of Fin gates.length identifies one occurrence, even when its support matches another occurrence. Fin d indexes the available layers.",
+      "dependencies": "Page 19 defines depth via sequential gate layers. The gate products and the rightmost-first order on page 27 determine the precedence relation.",
+      "hypotheses": "Product order runs from left to right, with later product factors acting earlier in time. Sharing a site requires strict order.",
+      "nonvacuity": "Each finite list has a schedule assigning a separate layer to each gate in product order, so the depth comparison ranges over actual schedules.",
+      "quantifiers": "The layer function is existentially quantified. Every increasing pair of gate positions that shares a site is compared.",
+      "scope_and_credit": "The scope is scheduling the specified fundamental gate occurrences, with the single-site boundary factors included.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This obligation includes the smallest chain of four sites and the two ends of the allowed r range for every m.",
+      "clause": "four-layer-attainment",
+      "conclusion": "The second conjunct gives the upper bound of four for that admissible placement. The lower-bound conjunct supplies exactness.",
+      "definitions": "The prescribed list is computed by depth3cCircuit after applying depth3cPlacement to r, with four available layer slots.",
+      "dependencies": "Pages 27 and 28 state the depth. Figure 17 illustrates the three allowed r values at N equal to 10.",
+      "hypotheses": "The first conjunct verifies that this particular placement has the right counts and satisfies the endpoint condition.",
+      "nonvacuity": "The explicit residue placement provides the required circuit input. The existence of a four-slot schedule remains a proof obligation.",
+      "quantifiers": "For each permitted pair m and r there must exist a schedule for the placement defined by Eq. (77).",
+      "scope_and_credit": "The authors receive credit for the prescribed geometry, the stated bound and the illustrated cases in Figure 17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Values from zero through three are included in the quantifier, and the endpoint may carry either of the allowed types.",
+      "clause": "four-layer-lower-bound",
+      "conclusion": "The bound is four at most d. In conjunction with attainment, this gives a minimum of four and allows other placements to tie.",
+      "definitions": "The comparison class is fixed by the minus and rho counts and the endpoint condition. Depth is the least number of available layers that permits a schedule.",
+      "dependencies": "Conjecture 3c asserts minimization, and page 27 ties a minimum of four to the geometry classes defined by the two counts.",
+      "hypotheses": "An arbitrary competing placement must be admissible and its own gate list must admit a d-layer schedule.",
+      "nonvacuity": "The admissible Eq. (77) placement and the existence of schedules with one gate per layer supply actual competitors for the comparison.",
+      "quantifiers": "For fixed m and r, the conclusion quantifies over every placement and every natural layer bound d admitting a schedule.",
+      "scope_and_credit": "The lower bound concerns the authors' t at kappa gate lists with fixed counts. Section 3.3.2 measures effective depth with composite boundary gates.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "44426f1d6fb6b53a69ef666b260be750229b98214ded68aa1cf37102c5a74943",
+  "repository": "lean4human/L4H-20261209-153652-6F98-GarciaFernandezPalettaRetoreCircuitDepth3c",
+  "reviewer_operation": "site-review-AqWUDQ36QsOcuVcha0A0TDv5XK7kRixFuFBiy9JmopE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the paper's parameter domain, the finite comparison class, the two site progressions of Eq. (77), both boundary orders, the surviving bulk gate occurrences, and the layer order required on shared sites. Admissibility and four-layer attainment for the given placement combine with the universal lower bound at the same counts to express that the proposed placement realizes the minimum of four. The paper locates the conjecture on page 26 and states the value on pages 23 and 27–28. Figure 17 illustrates the N equal to 10 case.",
+  "source_digest": "8b7217ec1320612dca13ef98a1bcf895fe6bb7f41747fdb29370a44f257ef08a",
+  "target_id": "proposition"
+}
