@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-153652-6F98-GarciaFernandezPalettaRetoreCircuitDepth3c",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $m\\ge 2$, $N=3m-2$ and $1\\le r\\le m-1$. On an open chain with sites $1,\\ldots,N$, place $m-1$ copies of $-\\kappa$ and $r$ copies of $\\rho$, with $+\\kappa$ at all remaining sites. Take one period from the double-row transfer matrix at $\\kappa$.\n\nConjecture 3c states that placing $-\\kappa$ at $3,6,\\ldots,N-1$ and $\\rho$ at $2,5,\\ldots,3r-1$ attains the minimum depth, equal to four. Show that the prescribed placement admits a four-layer schedule and that every schedule for any admissible placement with these counts uses at least four layers.",
+          "title": "García Fernández–Paletta–Retore Conjecture 3c on open-boundary circuit depth",
+          "value": "Changing the placement of inhomogeneities can change the gate order while preserving the transfer-matrix spectrum. This case asks how shallow the resulting circuit can be at fixed inhomogeneity counts when the chain length is one modulo three."
+        },
+        "zh": {
+          "statement": "设 $m\\ge 2$、$N=3m-2$ 且 $1\\le r\\le m-1$。在站点编号为 $1,\\ldots,N$ 的开边界链上放置 $m-1$ 个 $-\\kappa$ 和 $r$ 个 $\\rho$，其余站点放置 $+\\kappa$。用在 $\\kappa$ 处取值的双行转移矩阵构造一个演化周期。\n\n猜想 3c 断言，把 $-\\kappa$ 放在 $3,6,\\ldots,N-1$，把 $\\rho$ 放在 $2,5,\\ldots,3r-1$，即可达到最小深度四。证明指定配置可以排成四层，并且同一参数计数下所有允许配置的任何排程都至少需要四层。",
+          "title": "García Fernández–Paletta–Retore 开边界量子线路最小深度猜想 3c",
+          "value": "改变非均匀参数的位置可以在保持转移矩阵谱的同时改变门序。本题确定链长模三余一时，在固定参数计数下所能达到的最小深度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Miguel García Fernández",
+          "Chiara Paletta",
+          "Ana L. Retore"
+        ],
+        "locator": "arXiv:2607.02093v1, §3.3.1, Conjecture 3c and Eq. (77), printed and PDF p. 26. The common product is discussed at Eq. (78). The four-layer value is stated on pp. 23 and 27–28, with the N = 10 examples in Fig. 17 on p. 28.",
+        "path": "README.md",
+        "prior_credit": "García Fernández, Paletta and Retore derive the gate products in Lemmas 1 and 2, state the extension to a third inhomogeneity, and illustrate the prescribed geometry for N = 10 in Fig. 17. They state the depth-four value in §3.3.1 and §5.",
+        "revision": "47c193d749b2df3e54fe1fcf4a4b3ede3b34eb95",
+        "sha256": "8b7217ec1320612dca13ef98a1bcf895fe6bb7f41747fdb29370a44f257ef08a"
+      },
+      "state": "preparing",
+      "target_digest": "d5faabfc3f8b60172381694792f87d3b22f873ba33fd53068c6dbe967cf92838"
+    }
+  }
 }
