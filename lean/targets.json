@@ -24,6 +24,30 @@
           "value": "改变非均匀参数的位置可以在保持转移矩阵谱的同时改变门序。本题确定链长模三余一时，在固定参数计数下所能达到的最小深度。"
         }
       },
+      "review": {
+        "boundary_cases": "The range includes m equal to 2 and r equal to 1, and both endpoints of the r interval for each m. The prescribed terminal type is plus, while the comparison also permits terminal minus.",
+        "correspondence": {
+          "conclusion": "The specified placement is admissible, has a four-layer schedule, and every admissible placement with the same counts needs at least four layers.",
+          "correspondence": "The residue rule encodes Eq. (77), the two list passes and the endpoint branch encode Eqs. (35) and (47), and strict layer inequalities encode product precedence on shared sites.",
+          "definitions": "The type labels, cardinalities, two filtered passes, endpoint factors and disjoint-support scheduling define the depth calculation for one t at kappa period.",
+          "hypotheses": "The target uses universal natural m and r with 2 at most m, 1 at most r and r at most m minus 1, N equal to 3m minus 2, and the exclusion of rho at N.",
+          "reviewer": "site-review-AqWUDQ36QsOcuVcha0A0TDv5XK7kRixFuFBiy9JmopE",
+          "scope": "This is Conjecture 3c for the fundamental gate occurrences of t at kappa, with each circuit formed on the same finite open chain.",
+          "source_statement": "Conjecture 3c in arXiv:2607.02093v1, page 26, gives Eq. (77). Pages 23 and 27–28 supply the depth-four value and the fixed-count meaning of minimization."
+        },
+        "dependencies": "The Lean file imports Mathlib for finite sets, lists, and natural indices. The paper's regularity relation and two gate-product branches motivate the definitions. The target itself assumes no proof of the depth bounds.",
+        "domains": "Natural m and r are explicit in Lean. A placement is specified on sites 1 through N, and all three type labels are available there subject to the counts and the terminal restriction.",
+        "evidence": {
+          "audit_sha256": "5c69f5e5a09c5392bedb794710e6cb0f86500b759c2819a34497547b5fc4a154",
+          "owner_pull_request": 1,
+          "proposal_sha256": "44426f1d6fb6b53a69ef666b260be750229b98214ded68aa1cf37102c5a74943"
+        },
+        "nonvacuity": "Equation (77) gives two disjoint arithmetic progressions within the chain and leaves site N plus, so the comparison class has a prescribed member for every allowed parameter pair.",
+        "preparer": "site-publication-47c193d749b2df3e54fe1fcf4a4b3ede3b34eb95",
+        "reviewer": "site-review-AqWUDQ36QsOcuVcha0A0TDv5XK7kRixFuFBiy9JmopE",
+        "source_sha256": "8b7217ec1320612dca13ef98a1bcf895fe6bb7f41747fdb29370a44f257ef08a",
+        "target_digest": "d5faabfc3f8b60172381694792f87d3b22f873ba33fd53068c6dbe967cf92838"
+      },
       "source": {
         "authors": [
           "Miguel García Fernández",
@@ -36,7 +60,7 @@
         "revision": "47c193d749b2df3e54fe1fcf4a4b3ede3b34eb95",
         "sha256": "8b7217ec1320612dca13ef98a1bcf895fe6bb7f41747fdb29370a44f257ef08a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d5faabfc3f8b60172381694792f87d3b22f873ba33fd53068c6dbe967cf92838"
     }
   }
